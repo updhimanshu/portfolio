@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Poppins", sans-serif;
+  --font-headline: "Poppins", sans-serif;
+  --font-title: "Poppins", sans-serif;
+  --font-body: "Poppins", sans-serif;
+  --font-label: "Poppins", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  --color-ivory: #FFF9ED;
+  --color-cream: #F9F3E8;
+  --color-beige: #F3EDE2;
+  --color-ink: #1D1B15;
+  --color-muted: #4D4351;
+  --color-border-grey: #D0C2D3;
+  --color-purple: #4E0078;
+  --color-purple-secondary: #6A1B9A;
+  --color-magenta: #B90C55;
+  --color-pink: #FE4D86;
+  --color-surface-variant: #EDDEEF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

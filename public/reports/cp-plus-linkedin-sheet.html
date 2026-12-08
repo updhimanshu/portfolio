@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CP PLUS — LinkedIn Creator Performance Spreadsheet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Spline+Sans+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ivory: #FFF9ED;
+        --cream: #F9F3E8;
+        --beige: #F3EDE2;
+        --ink: #1D1B15;
+        --muted: #4D4351;
+        --purple: #4E0078;
+        --magenta: #B90C55;
+        --border-grey: #D0C2D3;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--ivory);
+        color: var(--ink);
+        font-family: "Poppins", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--ivory);
+        border-bottom: 2px solid var(--ink);
+      }
+
+      .topbar-inner {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 14px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .brand-kicker {
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        color: var(--magenta);
+        font-weight: 700;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border: 2px solid var(--ink);
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow: 2px 2px 0 var(--ink);
+      }
+
+      .btn-primary {
+        background: var(--purple);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: var(--magenta);
+      }
+
+      .btn-secondary {
+        background: var(--cream);
+        color: var(--ink);
+      }
+
+      .btn-secondary:hover {
+        background: var(--ink);
+        color: var(--ivory);
+      }
+
+      .container {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .sheet-card {
+        background: var(--cream);
+        border: 2px solid var(--ink);
+        box-shadow: 4px 4px 0 var(--ink);
+        padding: 28px;
+      }
+
+      .sheet-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 16px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+      }
+
+      h1 {
+        margin: 4px 0 0;
+        font-size: clamp(24px, 3.2vw, 34px);
+        line-height: 1.15;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .subtitle {
+        margin: 8px 0 0;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--muted);
+        max-width: 72ch;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 2px solid var(--ink);
+        background: var(--ivory);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      th, td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border-grey);
+        border-right: 1px solid var(--border-grey);
+        white-space: nowrap;
+        font-size: 13px;
+      }
+
+      th:last-child, td:last-child {
+        border-right: none;
+      }
+
+      thead th {
+        background: var(--purple);
+        color: #fff;
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        border-bottom: 2px solid var(--ink);
+      }
+
+      tbody tr:nth-child(even) {
+        background: var(--cream);
+      }
+
+      tfoot tr {
+        background: #EDDEEF;
+        border-top: 2px solid var(--ink);
+      }
+
+      tfoot td {
+        font-weight: 700;
+        border-bottom: none;
+      }
+
+      .num {
+        text-align: right;
+        font-family: "Spline Sans Mono", monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .creator-link {
+        color: var(--purple);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      .creator-link:hover {
+        color: var(--magenta);
+      }
+
+      .post-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 8px;
+        border: 1px solid var(--ink);
+        background: var(--cream);
+        color: var(--purple);
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 11px;
+        font-weight: 600;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      .post-badge:hover {
+        background: var(--purple);
+        color: #fff;
+      }
+
+      .accent-purple {
+        color: var(--purple);
+        font-weight: 700;
+      }
+
+      .accent-magenta {
+        color: var(--magenta);
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <span class="brand-kicker">04 · CP PLUS · LinkedIn Collaboration Performance Sheet</span>
+        <div class="actions">
+          <a href="/reports/cp-plus-linkedin-report.html" class="btn btn-secondary">Back to Full Report</a>
+          <a
+            href="/assets/aistudio/_CP_Plus_Linkedin_-_Report_7e0c483f"
+            download="CP_Plus_LinkedIn_Performance_Report.csv"
+            class="btn btn-primary"
+          >
+            Download CSV
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="sheet-card">
+        <div class="sheet-header">
+          <div>
+            <span class="brand-kicker">LINKEDIN CREATOR PERFORMANCE SPREADSHEET · 19 CREATORS</span>
+            <h1>CP PLUS — LinkedIn Creator Performance Sheet</h1>
+            <p class="subtitle">
+              Full 19-creator LinkedIn breakdown covering follower reach, impressions (1,149,863), organic reach (820,839), video views (505,262), likes (5,448), comments (720), reposts (29), saves (70), and live LinkedIn post links.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="num">Sr. No.</th>
+                <th>Creator Profile</th>
+                <th class="num">Followers</th>
+                <th class="num">Impressions</th>
+                <th class="num">Reach</th>
+                <th class="num">Video Views</th>
+                <th class="num">Likes</th>
+                <th class="num">Comments</th>
+                <th class="num">Repost</th>
+                <th class="num">Saves</th>
+                <th>Live LinkedIn Post</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">1</td>
+                <td><a class="creator-link" href="https://in.linkedin.com/in/shivam-chhirolya" target="_blank" rel="noopener noreferrer">Shivam Chhirolya ↗</a></td>
+                <td class="num">214,000</td>
+                <td class="num accent-purple">213,669</td>
+                <td class="num">166,658</td>
+                <td class="num accent-magenta">71,054</td>
+                <td class="num">834</td>
+                <td class="num">13</td>
+                <td class="num">5</td>
+                <td class="num">33</td>
+                <td><a class="post-badge" href="https://lnkd.in/p/duFqMUa4" target="_blank" rel="noopener noreferrer">View Post ↗</a></td>
+              </tr>
+              <tr>
+                <td class="num">2</td>
+                <td><a class="creator-link" href="https://www.linkedin.com/in/amitmarketersingh/" target="_blank" rel="noopener noreferrer">Amit Singh ↗</a></td>
+                <td class="num">52,000</td>
+                <td class="num accent-purple">152,987</td>
+                <td class="num">93,498</td>
+                <td class="num accent-magenta">63,043</td>
+                <td class="num">658</td>
+                <td class="num">42</td>
+                <td class="num">1</td>
+                <td class="num">3</td>
+                <td><a class="post-badge" href="https://lnkd.in/p/d9h4U946" target="_blank" rel="noopener noreferrer">View Post ↗</a></td>
+              </tr>
+              <tr>
+                <td class="num">3</td>
+                <td><a class="creator-link" href="https://www.linkedin.com/in/aashish-jhunjhunwala/" target="_blank" rel="noopener noreferrer">Ashish ↗</a></td>
+                <td class="num">118,063</td>
+                <td class="num accent-purple">111,732</td>
+                <td class="num">91,158</td>
+                <td class="num accent-magenta">81,492</td>
+                <td class="num">664</td>
+                <td class="num">85</td>
+                <td class="num">2</td>
+                <td class="num">1</td>
+                <td><a class="post-badge" href="https://lnkd.in/p/d7ztztDy" target="_blank" rel="noopener noreferrer">View Post ↗</a></td>
+              </tr>
+              <tr>
+                <td class="num">4</td>
+                <td><a class="creator-link" href="https://www.linkedin.com/in/radhikajethlia/" target="_blank" rel="noopener noreferrer">Radhika ↗</a></td>
+                <td class="num">20,000</td>
+                <td class="num accent-purple">44,276</td>
+                <td class="num">36,910</td>
+                <td class="num accent-magenta">17,356</td>
+                <td class="num">105</td>
+                <td class="num">22</td>
+                <td class="num">4</td>
+                <td class="num">2</td>
+                <td><a class="post-badge" href="https://www.linkedin.com/posts/radhikajb_cpplus-cpplusmadeinbharat-technology-activity-7524115411995676672-zK38" target="_blank" rel="noopener noreferrer">View Post ↗</a></td>
+              </tr>
+              <tr>
+                <td class="num">5</td>
+                <td><a class="creator-link" href="https://in.linkedin.com/in/shivanshimahajan" target="_blank" rel="noopener noreferrer">Shivanshi Mahajan ↗</a></td>
+                <td class="num">20,000</td>
+                <td class="num accent-purple">58,125</td>
+                <td class="num">32,008</td>
+                <td class="num accent-magenta">23,237</td>
+                <td class="num">262</td>
+                <td class="num">40</td>
+                <td class="num">0</td>
+                <td class="num">1</td>
+                <td><a class="post-badge" href="https://www.linkedin.com/posts/shivanshimahajan_cpplus-cpplusmadeinbharat-technology-activity-7524428361146957824-ONtK" target="_blank" rel="noopener noreferrer">View Post ↗</a></td>
+              </tr>
+              <tr>
+                <td class="num">6</td>
+                <td><a class="creator-link" href="https://www.linkedin.com/in/sai-kumar-reddy-midde?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer">Sai Kumar Reddy ↗</a></td>
+                <td class="num">115,000</td>
+                <td class="num accent-purple">92,933</td>
+                <td class="num">59,040</td>
+                <td class="num accent-magenta">37,936</td>
+                <td class="num">504</td>
+                <td class="num">52</td>
+                <td class="num">8</td>
+                <td class="num">20</td>
+                <td><a class="post-badge" href="https://lnkd.in/p/dwD5kV8F" target="_blank" rel="noopener noreferrer">View Post ↗</a></td>
+              </tr>
+              <tr>
+                <td class="num">7</td>
+                <td><a class="creator-link" href="https://www.linkedin.com/in/shubhangi-shrivastava-39161bb7" target="_blank" rel="noopener noreferrer">Shubhangi Shrivastava ↗</a></td>
+                <td class="num">245,000</td>
+                <td class="num accent-purple">94,370</td>
+                <td class="num">72,558</td>
+                <td class="num accent-magenta">45,671</td>
+                <td class="num">552</td>
+                <td class="num">11</td>
+                <td class="num">4</td>
+                <td class="num">1</td>
+                <td><a class="post-badge" href="https://www.linkedin.com/posts/shubhangi-shrivastava-39161bb7_cpplus-cpplusmadeinbharat-technology-ugcPost-7524114744493080576-qbNn" target="_blank" rel="noopener noreferrer">View Post ↗</a></td>
+              </tr>
+              <tr>
+                <td class="num">8</td>
+                <td><a class="creator-link" href="https://www.linkedin.com/in/simran-mehra-98400b1ab/" target="_blank" rel="noopener noreferrer">Simran ↗</a></td>
+                <td class="num">16,000</td>
+                <td class="num accent-purple">57,346</td>
+                <td class="num">40,991</td>
+                <td class="num accent-magenta">23,073</td>
+                <td class="num">348</td>
+                <td class="num">15</td>
+                <td class="num">0</td>
+                <td class="num">1</td>
+                <td><a class="post-badge" href="https://lnkd.in/p/dfEj9ZAf" target="_blank" rel="noopener noreferrer">View Post ↗</a></td>
+              </tr>
+              <tr>
+                <td class="num">9</td>
+                <td><a class="creator-link" href="https://www.linkedin.com/in/bhavya-taneja-b08a12105/" target="_blank" rel="noopener noreferrer">Bhavya ↗</a></td>
+                <td class="num">27,000</td>
+                <td class="num accent-purple">33,880</td>
+                <td class="num">24,614</td>
+                <td class="num accent-magenta">15,631</td>
+                <td class="num">142</td>
+                <td class="num">35</td>
+                <td class="num">0</td>
+                <td class="num">2</td>
+                <td><a class="post-badge" href="https://www.linkedin.com/posts/bhavya-taneja-b08a12105_cpplus-cpplusmadeinbharat-technology-activity-7524115432895713280-SFqt" target="_blank" rel="noopener noreferrer">View Post ↗</a></td>
+              </tr>
+              <tr>
+                <td class="num">10</td>
+                <td><a class="creator-link" href="https://www.linkedin.com/in/rahul-raj-b0ba08246" target="_blank" rel="noopener noreferrer">Rahul Raj ↗</a></td>
+                <td class="num">29,700</td>
+                <td class="num accent-purple">35,383</td>
+                <td class="num">26,305</td>
+                <td class="num accent-magenta">15,738</td>
+                <td class="num">111</td>
+                <td class="num">48</td>
+                <td class="num">0</td>
+                <td class="num">0</td>
+                <td><a class="post-badge" href="https://lnkd.in/p/gadXRYjA" target="_blank" rel="noopener noreferrer">View Post ↗</a></td>
+              </tr>
+              <tr>
+                <td class="num">11</td>
+                <td><a class="creator-link" href="https://www.linkedin.com/in/kajal-jagga-663a26169/" target="_blank" rel="noopener noreferrer">Kajal ↗</a></td>
+                <td class="num">28,000</td>
+                <td class="num accent-purple">31,947</td>
+                <td class="num">18,033</td>
+                <td class="num accent-magenta">10,727</td>
+                <td class="num">117</td>
+                <td class="num">19</td>
+                <td class="num">0</td>
+                <td class="num">1</td>
+                <td><a class="post-badge" href="https://www.linkedin.com/posts/kajal-jagga-663a26169_cpplus-cpplusmadeinbharat-technology-activity-7524372038229270528-7Qkh" target="_blank" rel="noopener noreferrer">View Post ↗</a></td>
+              </tr>
+              <tr>
+                <td class="num">12</td>
+                <td><a class="creator-link" href="https://www.linkedin.com/in/shivam-singh-analyst" target="_blank" rel="noopener noreferrer">Shivam Singh ↗</a></td>
+                <td class="num">27,000</td>
+                <td class="num accent-purple">36,291</td>
+                <td class="num">22,846</td>
+                <td class="num accent-magenta">14,493</td>
+                <td class="num">142</td>
+                <td class="num">33</td>
+                <td class="num">1</td>
+                <td class="num">0</td>
+                <td><a class="post-badge" href="https://www.linkedin.com/posts/shivam-singh-analyst_cpplus-marketingstrategy-brandbuilding-ugcPost-7524405817706590208-VoTT" target="_blank" rel="noopener noreferrer">View Post ↗</a></td>
+              </tr>
+              <tr>
+                <td class="num">13</td>
+                <td><a class="creator-link" href="https://www.linkedin.com/in/dixit-arora-a990b4ba/" target="_blank" rel="noopener noreferrer">Dixit Arora ↗</a></td>
+                <td class="num">20,000</td>
+                <td class="num accent-purple">35,289</td>
+                <td class="num">27,663</td>
+                <td class="num accent-magenta">17,094</td>
+                <td class="num">167</td>
+                <td class="num">31</td>
+                <td class="num">0</td>
+                <td class="num">2</td>
+                <td><a class="post-badge" href="https://www.linkedin.com/posts/dixit-arora-a990b4ba_cpplus-ranveersingh-brandbuilding-ugcPost-7524413341369323520-aNaz/" target="_blank" rel="noopener noreferrer">View Post ↗</a></td>
+              </tr>
+              <tr>
+                <td class="num">14</td>
+                <td><a class="creator-link" href="https://www.linkedin.com/in/srishti-gupta28" target="_blank" rel="noopener noreferrer">Srishti Gupta ↗</a></td>
+                <td class="num">11,000</td>
+                <td class="num accent-purple">29,156</td>
+                <td class="num">23,893</td>
+                <td class="num accent-magenta">14,012</td>
+                <td class="num">156</td>
+                <td class="num">70</td>
+                <td class="num">1</td>
+                <td class="num">0</td>
+                <td><a class="post-badge" href="https://www.linkedin.com/posts/srishti-gupta28_cpplus-cpplusmadeinbharat-technology-ugcPost-7524115096550404097-FIwP" target="_blank" rel="noopener noreferrer">View Post ↗</a></td>
+              </tr>
+              <tr>
+                <td class="num">15</td>
+                <td><a class="creator-link" href="https://www.linkedin.com/in/ujjwaljain072002" target="_blank" rel="noopener noreferrer">Ujjwal Jain ↗</a></td>
+                <td class="num">40,000</td>
+                <td class="num accent-purple">45,475</td>
+                <td class="num">36,984</td>
+                <td class="num accent-magenta">24,771</td>
+                <td class="num">181</td>
+                <td class="num">13</td>
+                <td class="num">1</td>
+                <td class="num">1</td>
+                <td><a class="post-badge" href="https://www.linkedin.com/posts/ujjwaljain072002_cpplus-cpplusmadeinbharat-technology-ugcPost-7524315148870864896-deUD/" target="_blank" rel="noopener noreferrer">View Post ↗</a></td>
+              </tr>
+              <tr>
+                <td class="num">16</td>
+                <td><a class="creator-link" href="https://www.linkedin.com/in/lalit-kumar-357278278" target="_blank" rel="noopener noreferrer">Lalit Kumar ↗</a></td>
+                <td class="num">18,000</td>
+                <td class="num accent-purple">18,479</td>
+                <td class="num">11,373</td>
+                <td class="num accent-magenta">7,880</td>
+                <td class="num">107</td>
+                <td class="num">26</td>
+                <td class="num">0</td>
+                <td class="num">2</td>
+                <td><a class="post-badge" href="https://www.linkedin.com/posts/lalit-kumar-357278278_cpplus-ranveersingh-securitycamera-ugcPost-7524403001084780545-pCC3" target="_blank" rel="noopener noreferrer">View Post ↗</a></td>
+              </tr>
+              <tr>
+                <td class="num">17</td>
+                <td><a class="creator-link" href="https://www.linkedin.com/in/realgoelriya?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener noreferrer">Riya Goel ↗</a></td>
+                <td class="num">32,000</td>
+                <td class="num accent-purple">8,142</td>
+                <td class="num">4,096</td>
+                <td class="num accent-magenta">1,977</td>
+                <td class="num">89</td>
+                <td class="num">15</td>
+                <td class="num">0</td>
+                <td class="num">0</td>
+                <td><a class="post-badge" href="https://lnkd.in/p/gXunXevW" target="_blank" rel="noopener noreferrer">View Post ↗</a></td>
+              </tr>
+              <tr>
+                <td class="num">18</td>
+                <td><a class="creator-link" href="https://www.linkedin.com/in/saloni-dave-141b35280" target="_blank" rel="noopener noreferrer">Saloni Dave ↗</a></td>
+                <td class="num">14,000</td>
+                <td class="num accent-purple">17,366</td>
+                <td class="num">8,520</td>
+                <td class="num accent-magenta">5,738</td>
+                <td class="num">128</td>
+                <td class="num">29</td>
+                <td class="num">1</td>
+                <td class="num">0</td>
+                <td><a class="post-badge" href="https://lnkd.in/p/d9svEzhm" target="_blank" rel="noopener noreferrer">View Post ↗</a></td>
+              </tr>
+              <tr>
+                <td class="num">19</td>
+                <td><a class="creator-link" href="https://www.linkedin.com/in/shubham-kumar-2003sh" target="_blank" rel="noopener noreferrer">Shubham Kumar ↗</a></td>
+                <td class="num">14,000</td>
+                <td class="num accent-purple">33,017</td>
+                <td class="num">23,691</td>
+                <td class="num accent-magenta">14,339</td>
+                <td class="num">181</td>
+                <td class="num">121</td>
+                <td class="num">1</td>
+                <td class="num">0</td>
+                <td><a class="post-badge" href="https://www.linkedin.com/posts/shubham-kumar-2003sh_brandstorytelling-marketingstrategy-indianbrands-ugcPost-7524405514814926848-RcsP/" target="_blank" rel="noopener noreferrer">View Post ↗</a></td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td class="num">—</td>
+                <td>TOTAL (19 Creators)</td>
+                <td class="num">1,060,763</td>
+                <td class="num accent-purple">1,149,863</td>
+                <td class="num">820,839</td>
+                <td class="num accent-magenta">505,262</td>
+                <td class="num">5,448</td>
+                <td class="num">720</td>
+                <td class="num">29</td>
+                <td class="num">70</td>
+                <td>—</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

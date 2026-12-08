@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wild Stone CODE JAS — Creator Performance Spreadsheet (2026)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Spline+Sans+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ivory: #FFF9ED;
+        --cream: #F9F3E8;
+        --beige: #F3EDE2;
+        --ink: #1D1B15;
+        --muted: #4D4351;
+        --purple: #4E0078;
+        --magenta: #B90C55;
+        --border-grey: #D0C2D3;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--ivory);
+        color: var(--ink);
+        font-family: "Poppins", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--ivory);
+        border-bottom: 2px solid var(--ink);
+      }
+
+      .topbar-inner {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 14px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .brand-kicker {
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        color: var(--magenta);
+        font-weight: 700;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border: 2px solid var(--ink);
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow: 2px 2px 0 var(--ink);
+      }
+
+      .btn-primary {
+        background: var(--purple);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: var(--magenta);
+      }
+
+      .btn-secondary {
+        background: var(--cream);
+        color: var(--ink);
+      }
+
+      .btn-secondary:hover {
+        background: var(--ink);
+        color: var(--ivory);
+      }
+
+      .container {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .sheet-card {
+        background: var(--cream);
+        border: 2px solid var(--ink);
+        box-shadow: 4px 4px 0 var(--ink);
+        padding: 28px;
+      }
+
+      .sheet-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 16px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+      }
+
+      h1 {
+        margin: 4px 0 0;
+        font-size: clamp(24px, 3.2vw, 34px);
+        line-height: 1.15;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .subtitle {
+        margin: 8px 0 0;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--muted);
+        max-width: 70ch;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 2px solid var(--ink);
+        background: var(--ivory);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      th, td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border-grey);
+        border-right: 1px solid var(--border-grey);
+        white-space: nowrap;
+      }
+
+      th:last-child, td:last-child {
+        border-right: none;
+      }
+
+      thead th {
+        background: var(--purple);
+        color: #fff;
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        border-bottom: 2px solid var(--ink);
+      }
+
+      tbody tr:nth-child(even) {
+        background: var(--cream);
+      }
+
+      tfoot tr {
+        background: #EDDEEF;
+        border-top: 2px solid var(--ink);
+      }
+
+      tfoot td {
+        font-weight: 700;
+        border-bottom: none;
+      }
+
+      .num {
+        text-align: right;
+        font-family: "Spline Sans Mono", monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: 13px;
+      }
+
+      .platform {
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .accent-purple {
+        color: var(--purple);
+        font-weight: 700;
+      }
+
+      .accent-magenta {
+        color: var(--magenta);
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <span class="brand-kicker">Wild Stone CODE JAS · Platform Performance Sheet</span>
+        <div class="actions">
+          <a href="/reports/wild-stone-code-jas-report.html" class="btn btn-secondary">Back to Full Report</a>
+          <a
+            href="/assets/aistudio/Code_JAS___Always_On_Creator_Performance_Sheet_2026_8b7ed48a"
+            download="Code_JAS_Always_On_Creator_Performance_Sheet_2026.csv"
+            class="btn btn-primary"
+          >
+            Download CSV
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="sheet-card">
+        <div class="sheet-header">
+          <div>
+            <span class="brand-kicker">CREATOR PERFORMANCE SPREADSHEET · 2026</span>
+            <h1>CODE JAS — Always-On Creator Performance Sheet</h1>
+            <p class="subtitle">
+              Platform-wise breakdown across Instagram (37 creators) and YouTube (15 creators), covering commercials, views, reach, engagement depth, engagement rate (ER%), and cost per view (CPV).
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th class="num">No of Creators</th>
+                <th class="num">Commercials (₹)</th>
+                <th class="num">Views</th>
+                <th class="num">Reach</th>
+                <th class="num">Likes</th>
+                <th class="num">Comments</th>
+                <th class="num">Shares</th>
+                <th class="num">Repost</th>
+                <th class="num">Saves</th>
+                <th class="num">Total Engagement</th>
+                <th class="num">ER%</th>
+                <th class="num">CPV (₹)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="platform">Instagram</td>
+                <td class="num">37</td>
+                <td class="num">1,328,500</td>
+                <td class="num">2,587,481</td>
+                <td class="num">1,324,020</td>
+                <td class="num">22,431</td>
+                <td class="num">741</td>
+                <td class="num">5,245</td>
+                <td class="num">860</td>
+                <td class="num">1,454</td>
+                <td class="num accent-purple">30,731</td>
+                <td class="num accent-magenta">2.3%</td>
+                <td class="num">0.5</td>
+              </tr>
+              <tr>
+                <td class="platform">YouTube</td>
+                <td class="num">15</td>
+                <td class="num">642,000</td>
+                <td class="num">61,942</td>
+                <td class="num">33,360</td>
+                <td class="num">1,557</td>
+                <td class="num">79</td>
+                <td class="num">0</td>
+                <td class="num">0</td>
+                <td class="num">0</td>
+                <td class="num accent-purple">1,636</td>
+                <td class="num accent-magenta">4.90%</td>
+                <td class="num">6.09</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td class="platform">Total</td>
+                <td class="num">52</td>
+                <td class="num">1,970,500</td>
+                <td class="num">2,649,423</td>
+                <td class="num">1,357,380</td>
+                <td class="num">23,988</td>
+                <td class="num">820</td>
+                <td class="num">5,245</td>
+                <td class="num">860</td>
+                <td class="num">1,454</td>
+                <td class="num accent-purple">32,367</td>
+                <td class="num accent-magenta">7.23%</td>
+                <td class="num">0.74</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

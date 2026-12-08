@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wozoyo September Always On — Creator Collab Performance Spreadsheet (2026)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Spline+Sans+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ivory: #FFF9ED;
+        --cream: #F9F3E8;
+        --beige: #F3EDE2;
+        --ink: #1D1B15;
+        --muted: #4D4351;
+        --purple: #4E0078;
+        --magenta: #B90C55;
+        --border-grey: #D0C2D3;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--ivory);
+        color: var(--ink);
+        font-family: "Poppins", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--ivory);
+        border-bottom: 2px solid var(--ink);
+      }
+
+      .topbar-inner {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 14px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .brand-kicker {
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        color: var(--magenta);
+        font-weight: 700;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border: 2px solid var(--ink);
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow: 2px 2px 0 var(--ink);
+      }
+
+      .btn-primary {
+        background: var(--purple);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: var(--magenta);
+      }
+
+      .btn-secondary {
+        background: var(--cream);
+        color: var(--ink);
+      }
+
+      .btn-secondary:hover {
+        background: var(--ink);
+        color: var(--ivory);
+      }
+
+      .container {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .sheet-card {
+        background: var(--cream);
+        border: 2px solid var(--ink);
+        box-shadow: 4px 4px 0 var(--ink);
+        padding: 28px;
+      }
+
+      .sheet-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 16px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+      }
+
+      h1 {
+        margin: 4px 0 0;
+        font-size: clamp(24px, 3.2vw, 34px);
+        line-height: 1.15;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .subtitle {
+        margin: 8px 0 0;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--muted);
+        max-width: 72ch;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 2px solid var(--ink);
+        background: var(--ivory);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      th, td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border-grey);
+        border-right: 1px solid var(--border-grey);
+        white-space: nowrap;
+        font-size: 13px;
+      }
+
+      th:last-child, td:last-child {
+        border-right: none;
+      }
+
+      thead th {
+        background: var(--purple);
+        color: #fff;
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        border-bottom: 2px solid var(--ink);
+      }
+
+      tbody tr:nth-child(even) {
+        background: var(--cream);
+      }
+
+      tfoot tr {
+        background: #EDDEEF;
+        border-top: 2px solid var(--ink);
+      }
+
+      tfoot td {
+        font-weight: 700;
+        border-bottom: none;
+      }
+
+      .num {
+        text-align: right;
+        font-family: "Spline Sans Mono", monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .creator-link {
+        color: var(--purple);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      .creator-link:hover {
+        color: var(--magenta);
+      }
+
+      .reel-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 8px;
+        border: 1px solid var(--ink);
+        background: var(--cream);
+        color: var(--purple);
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 11px;
+        font-weight: 600;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      .reel-badge:hover {
+        background: var(--purple);
+        color: #fff;
+      }
+
+      .accent-purple {
+        color: var(--purple);
+        font-weight: 700;
+      }
+
+      .accent-magenta {
+        color: var(--magenta);
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <span class="brand-kicker">03 · Wozoyo September Always On · Creator Performance Sheet</span>
+        <div class="actions">
+          <a href="/reports/wozoyo-september-always-on-report.html" class="btn btn-secondary">Back to Full Report</a>
+          <a
+            href="/assets/aistudio/Wozoyo_September_Always_On-_Creator_Collab_Performance_Sheet_2026_7084eb52"
+            download="Wozoyo_September_Always_On_Creator_Collab_Performance_Sheet_2026.csv"
+            class="btn btn-primary"
+          >
+            Download CSV
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="sheet-card">
+        <div class="sheet-header">
+          <div>
+            <span class="brand-kicker">CREATOR COLLAB PERFORMANCE SPREADSHEET · 2026</span>
+            <h1>Wozoyo — September Always-On Creator Sheet</h1>
+            <p class="subtitle">
+              Full 15-creator breakdown covering deliverables, commercials (₹2,085,000), views (2,629,014), reach (1,287,280), engagement depth, ER% (4.19%), CPV (₹0.8), and live Instagram links.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="num">S No</th>
+                <th>Creator</th>
+                <th>Deliverables</th>
+                <th>Live Reel</th>
+                <th class="num">Commercials (₹)</th>
+                <th class="num">Views</th>
+                <th class="num">Reach</th>
+                <th class="num">Likes</th>
+                <th class="num">Comments</th>
+                <th class="num">Repost</th>
+                <th class="num">Shares</th>
+                <th class="num">Saves</th>
+                <th class="num">Total Engagement</th>
+                <th class="num">ER%</th>
+                <th class="num">CPV (₹)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">1</td>
+                <td><a class="creator-link" href="https://www.instagram.com/meharsachdevv?igsh=ZDJwbmp6ZDF5d3gy&amp;igsi=ZDJwbmp6ZDF5d3gy" target="_blank" rel="noopener noreferrer">Mehar ↗</a></td>
+                <td>1 Collab Reel + Story Reshare</td>
+                <td><a class="reel-badge" href="https://www.instagram.com/reel/DeUSV8KTqhl/?mdxt=cmx6ODNtNTFxanUz" target="_blank" rel="noopener noreferrer">Watch Reel ↗</a></td>
+                <td class="num">95,000</td>
+                <td class="num">11,500</td>
+                <td class="num">5,850</td>
+                <td class="num">878</td>
+                <td class="num">6</td>
+                <td class="num">8</td>
+                <td class="num">135</td>
+                <td class="num">10</td>
+                <td class="num accent-purple">1,037</td>
+                <td class="num accent-magenta">17.73%</td>
+                <td class="num">8.3</td>
+              </tr>
+              <tr>
+                <td class="num">2</td>
+                <td><a class="creator-link" href="https://www.instagram.com/kaizervaghela?igsh=MWxzbWdtMWE0dzJxMw==&amp;igsi=MWxzbWdtMWE0dzJxMw==" target="_blank" rel="noopener noreferrer">Kaizer ↗</a></td>
+                <td>1 Collab Reel + Story Reshare</td>
+                <td><a class="reel-badge" href="https://www.instagram.com/reel/DePCF5tIKln/?stkn=aWdtcnVlN2JhZWhv" target="_blank" rel="noopener noreferrer">Watch Reel ↗</a></td>
+                <td class="num">130,000</td>
+                <td class="num">58,500</td>
+                <td class="num">29,500</td>
+                <td class="num">570</td>
+                <td class="num">23</td>
+                <td class="num">3</td>
+                <td class="num">96</td>
+                <td class="num">10</td>
+                <td class="num accent-purple">702</td>
+                <td class="num accent-magenta">2.38%</td>
+                <td class="num">2.2</td>
+              </tr>
+              <tr>
+                <td class="num">3</td>
+                <td><a class="creator-link" href="https://www.instagram.com/seeratwaliaa?igsh=MXRqOHg3NTJ1aGtieQ==" target="_blank" rel="noopener noreferrer">Seerat Walia ↗</a></td>
+                <td>1 Collab Reel + Story Reshare</td>
+                <td><a class="reel-badge" href="https://www.instagram.com/reel/DeRkAzXPG51/?dlrf=MWhzeWVnZnNzbzA5bA==" target="_blank" rel="noopener noreferrer">Watch Reel ↗</a></td>
+                <td class="num">40,000</td>
+                <td class="num">4,593</td>
+                <td class="num">2,320</td>
+                <td class="num">131</td>
+                <td class="num">5</td>
+                <td class="num">6</td>
+                <td class="num">87</td>
+                <td class="num">9</td>
+                <td class="num accent-purple">238</td>
+                <td class="num accent-magenta">10.26%</td>
+                <td class="num">8.7</td>
+              </tr>
+              <tr>
+                <td class="num">4</td>
+                <td><a class="creator-link" href="https://www.instagram.com/amy_and_mommy?igsh=NDl2c2hkZGltYTl4" target="_blank" rel="noopener noreferrer">Shweta ↗</a></td>
+                <td>1 Collab Reel + Story Reshare</td>
+                <td><a class="reel-badge" href="https://www.instagram.com/reel/DeO7am6Nrks/" target="_blank" rel="noopener noreferrer">Watch Reel ↗</a></td>
+                <td class="num">120,000</td>
+                <td class="num">562,000</td>
+                <td class="num">282,500</td>
+                <td class="num">3,602</td>
+                <td class="num">137</td>
+                <td class="num">30</td>
+                <td class="num">2,251</td>
+                <td class="num">1,754</td>
+                <td class="num accent-purple">7,774</td>
+                <td class="num accent-magenta">2.75%</td>
+                <td class="num">0.2</td>
+              </tr>
+              <tr>
+                <td class="num">5</td>
+                <td><a class="creator-link" href="https://www.instagram.com/monaa_khanna?igsi=MWNieGNuZnAyNGRpdw==" target="_blank" rel="noopener noreferrer">Mona Khanna ↗</a></td>
+                <td>1 Collab Reel + Story Reshare</td>
+                <td><a class="reel-badge" href="https://www.instagram.com/reel/DebwsMXTwnJ/?cplk=MWhsMHB4ZDY0Nnp0cw==" target="_blank" rel="noopener noreferrer">Watch Reel ↗</a></td>
+                <td class="num">200,000</td>
+                <td class="num">373,000</td>
+                <td class="num">142,300</td>
+                <td class="num">1,950</td>
+                <td class="num">63</td>
+                <td class="num">425</td>
+                <td class="num">328</td>
+                <td class="num">71</td>
+                <td class="num accent-purple">2,837</td>
+                <td class="num accent-magenta">1.99%</td>
+                <td class="num">0.5</td>
+              </tr>
+              <tr>
+                <td class="num">6</td>
+                <td><a class="creator-link" href="https://www.instagram.com/themomsagas?igsi=MWN5YWFkZGJjeWtvZw==" target="_blank" rel="noopener noreferrer">Charu Sareen ↗</a></td>
+                <td>1 Collab Reel + Story Reshare</td>
+                <td><a class="reel-badge" href="https://www.instagram.com/reel/Deej8mEyeu9/?exln=dTQyaXJreW1kbmhx" target="_blank" rel="noopener noreferrer">Watch Reel ↗</a></td>
+                <td class="num">130,000</td>
+                <td class="num">401,000</td>
+                <td class="num">203,500</td>
+                <td class="num">1,025</td>
+                <td class="num">127</td>
+                <td class="num">6</td>
+                <td class="num">184</td>
+                <td class="num">4</td>
+                <td class="num accent-purple">1,346</td>
+                <td class="num accent-magenta">0.66%</td>
+                <td class="num">0.3</td>
+              </tr>
+              <tr>
+                <td class="num">7</td>
+                <td><a class="creator-link" href="https://www.instagram.com/thegaurisharma__?igsh=MW54MDV0cTl5ZGk5dg==&amp;igsi=MW54MDV0cTl5ZGk5dg==" target="_blank" rel="noopener noreferrer">Gauri Sharma ↗</a></td>
+                <td>1 Collab Reel + Story Reshare</td>
+                <td><a class="reel-badge" href="https://www.instagram.com/reel/DemRzRzAxUU/?xtok=OTJ6dzh4aWdlOXZs" target="_blank" rel="noopener noreferrer">Watch Reel ↗</a></td>
+                <td class="num">85,000</td>
+                <td class="num">187,000</td>
+                <td class="num">95,100</td>
+                <td class="num">2,144</td>
+                <td class="num">19</td>
+                <td class="num">23</td>
+                <td class="num">3,681</td>
+                <td class="num">71</td>
+                <td class="num accent-purple">5,919</td>
+                <td class="num accent-magenta">6.22%</td>
+                <td class="num">0.5</td>
+              </tr>
+              <tr>
+                <td class="num">8</td>
+                <td><a class="creator-link" href="https://www.instagram.com/pulkitbangia?igsi=NGdyemZ1a2FpODRm" target="_blank" rel="noopener noreferrer">Pulkit Bangia ↗</a></td>
+                <td>1 Collab Reel + Story Reshare</td>
+                <td><a class="reel-badge" href="https://www.instagram.com/reel/Detm9E3IqnX/?utm_source=ig_web_copy_link&amp;dmpr=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer">Watch Reel ↗</a></td>
+                <td class="num">60,000</td>
+                <td class="num">8,699</td>
+                <td class="num">4,400</td>
+                <td class="num">485</td>
+                <td class="num">37</td>
+                <td class="num">21</td>
+                <td class="num">88</td>
+                <td class="num">10</td>
+                <td class="num accent-purple">641</td>
+                <td class="num accent-magenta">14.57%</td>
+                <td class="num">6.9</td>
+              </tr>
+              <tr>
+                <td class="num">9</td>
+                <td><a class="creator-link" href="https://www.instagram.com/rdmohit.18?igsh=c3VjaXhrcHNuZWl4&amp;igsi=c3VjaXhrcHNuZWl4" target="_blank" rel="noopener noreferrer">Mohit ↗</a></td>
+                <td>1 Collab Reel + Story Reshare</td>
+                <td><a class="reel-badge" href="https://www.instagram.com/reel/Dfhr0NUPR2A/?obrf=MW5icGNiMGw3NzFiNw==" target="_blank" rel="noopener noreferrer">Watch Reel ↗</a></td>
+                <td class="num">60,000</td>
+                <td class="num">144,000</td>
+                <td class="num">75,100</td>
+                <td class="num">1,380</td>
+                <td class="num">20</td>
+                <td class="num">105</td>
+                <td class="num">10</td>
+                <td class="num">56</td>
+                <td class="num accent-purple">1,571</td>
+                <td class="num accent-magenta">2.09%</td>
+                <td class="num">0.4</td>
+              </tr>
+              <tr>
+                <td class="num">10</td>
+                <td><a class="creator-link" href="https://www.instagram.com/techno_indorii?hl=en" target="_blank" rel="noopener noreferrer">Kamal Rathore ↗</a></td>
+                <td>1 Collab Reel + Story Reshare</td>
+                <td><a class="reel-badge" href="https://www.instagram.com/reel/DfUsN6wogt3/?obrf=MXcxMTk1dXNkbm9h" target="_blank" rel="noopener noreferrer">Watch Reel ↗</a></td>
+                <td class="num">80,000</td>
+                <td class="num">20,200</td>
+                <td class="num">10,300</td>
+                <td class="num">415</td>
+                <td class="num">13</td>
+                <td class="num">5</td>
+                <td class="num">20</td>
+                <td class="num">12</td>
+                <td class="num accent-purple">465</td>
+                <td class="num accent-magenta">4.51%</td>
+                <td class="num">4.0</td>
+              </tr>
+              <tr>
+                <td class="num">11</td>
+                <td><a class="creator-link" href="https://www.instagram.com/techstaars?hl=en" target="_blank" rel="noopener noreferrer">techstaars ↗</a></td>
+                <td>1 Collab Reel + Story Reshare</td>
+                <td><a class="reel-badge" href="https://www.instagram.com/reel/DfuUS5Io_UQ/?cplk=MWx4am9sdjk3bzFtdA==" target="_blank" rel="noopener noreferrer">Watch Reel ↗</a></td>
+                <td class="num">65,000</td>
+                <td class="num">18,900</td>
+                <td class="num">9,500</td>
+                <td class="num">295</td>
+                <td class="num">32</td>
+                <td class="num">7</td>
+                <td class="num">106</td>
+                <td class="num">162</td>
+                <td class="num accent-purple">602</td>
+                <td class="num accent-magenta">6.34%</td>
+                <td class="num">3.4</td>
+              </tr>
+              <tr>
+                <td class="num">12</td>
+                <td><a class="creator-link" href="https://www.instagram.com/digitalarnab?igsh=MTFseW4ydGVpb3RxNg==&amp;igsi=MTFseW4ydGVpb3RxNg==" target="_blank" rel="noopener noreferrer">Arnab Chatterjee ↗</a></td>
+                <td>1 Collab Reel + Story Reshare</td>
+                <td><a class="reel-badge" href="https://www.instagram.com/reel/DezCh4nJTUs/?dlrf=cGs2a2YwczRrdmdm" target="_blank" rel="noopener noreferrer">Watch Reel ↗</a></td>
+                <td class="num">45,000</td>
+                <td class="num">5,622</td>
+                <td class="num">2,810</td>
+                <td class="num">33</td>
+                <td class="num">3</td>
+                <td class="num">2</td>
+                <td class="num">2</td>
+                <td class="num">3</td>
+                <td class="num accent-purple">43</td>
+                <td class="num accent-magenta">1.53%</td>
+                <td class="num">8.0</td>
+              </tr>
+              <tr>
+                <td class="num">13</td>
+                <td><a class="creator-link" href="https://www.instagram.com/toochubbyforyouu?igsh=MTNycGEyemNhd3I4ag==" target="_blank" rel="noopener noreferrer">Pratha ↗</a></td>
+                <td>1 Collab Reel + Story Reshare</td>
+                <td><a class="reel-badge" href="https://www.instagram.com/reel/DfuDFsWyeRu/?srtk=dWd0eG1mdzJ6cGp4" target="_blank" rel="noopener noreferrer">Watch Reel ↗</a></td>
+                <td class="num">95,000</td>
+                <td class="num">255,000</td>
+                <td class="num">130,100</td>
+                <td class="num">5,510</td>
+                <td class="num">13</td>
+                <td class="num">63</td>
+                <td class="num">1,972</td>
+                <td class="num">2,267</td>
+                <td class="num accent-purple">9,825</td>
+                <td class="num accent-magenta">7.55%</td>
+                <td class="num">0.4</td>
+              </tr>
+              <tr>
+                <td class="num">14</td>
+                <td><a class="creator-link" href="https://www.instagram.com/sanjanatiwari_/" target="_blank" rel="noopener noreferrer">Tarun Kinra + sister ↗</a></td>
+                <td>1 Collab Reel</td>
+                <td><a class="reel-badge" href="https://www.instagram.com/reel/Det5e57SvyS/?utm_source=ig_web_copy_link&amp;gwpx=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer">Watch Reel ↗</a></td>
+                <td class="num">300,000</td>
+                <td class="num">344,000</td>
+                <td class="num">173,500</td>
+                <td class="num">10,100</td>
+                <td class="num">31</td>
+                <td class="num">29</td>
+                <td class="num">165</td>
+                <td class="num">161</td>
+                <td class="num accent-purple">10,486</td>
+                <td class="num accent-magenta">6.04%</td>
+                <td class="num">0.9</td>
+              </tr>
+              <tr>
+                <td class="num">15</td>
+                <td><a class="creator-link" href="https://www.instagram.com/reel/DQ4UhODEp2c/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer">Sanjana + Brother ↗</a></td>
+                <td>1 Collab Reel</td>
+                <td><a class="reel-badge" href="https://www.instagram.com/reel/DeUPcSmSYhJ/?srtk=MXg3eWwzYXFncGhleQ==" target="_blank" rel="noopener noreferrer">Watch Reel ↗</a></td>
+                <td class="num">580,000</td>
+                <td class="num">235,000</td>
+                <td class="num">120,500</td>
+                <td class="num">8,782</td>
+                <td class="num">25</td>
+                <td class="num">32</td>
+                <td class="num">503</td>
+                <td class="num">1,065</td>
+                <td class="num accent-purple">10,407</td>
+                <td class="num accent-magenta">8.64%</td>
+                <td class="num">2.5</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td class="num">—</td>
+                <td>TOTAL (15 Creators)</td>
+                <td>Campaign Consolidated</td>
+                <td>—</td>
+                <td class="num">2,085,000</td>
+                <td class="num">2,629,014</td>
+                <td class="num">1,287,280</td>
+                <td class="num">37,300</td>
+                <td class="num">535</td>
+                <td class="num">765</td>
+                <td class="num">9,628</td>
+                <td class="num">5,665</td>
+                <td class="num accent-purple">53,893</td>
+                <td class="num accent-magenta">4.19%</td>
+                <td class="num">0.8</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

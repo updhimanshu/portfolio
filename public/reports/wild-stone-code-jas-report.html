@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wild Stone CODE — JAS: Quarterly Campaign - The Amplification Way</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Spline+Sans+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ivory: #FFF9ED;
+        --cream: #F9F3E8;
+        --beige: #F3EDE2;
+        --ink: #1D1B15;
+        --muted: #4D4351;
+        --purple: #4E0078;
+        --magenta: #B90C55;
+        --border-grey: #D0C2D3;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--ivory);
+        color: var(--ink);
+        font-family: "Poppins", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--ivory);
+        border-bottom: 2px solid var(--ink);
+      }
+
+      .topbar-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 14px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .brand-kicker {
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        color: var(--magenta);
+        font-weight: 700;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border: 2px solid var(--ink);
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow: 2px 2px 0 var(--ink);
+      }
+
+      .btn-primary {
+        background: var(--purple);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: var(--magenta);
+      }
+
+      .btn-secondary {
+        background: var(--cream);
+        color: var(--ink);
+      }
+
+      .btn-secondary:hover {
+        background: var(--ink);
+        color: var(--ivory);
+      }
+
+      .deck {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .slide {
+        background: var(--cream);
+        border: 2px solid var(--ink);
+        box-shadow: 4px 4px 0 var(--ink);
+        padding: 32px;
+      }
+
+      .slide-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 12px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+      }
+
+      .slide-tag {
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        color: var(--magenta);
+        font-weight: 700;
+      }
+
+      .slide-num {
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 12px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .cover-grid {
+        display: grid;
+        grid-template-columns: 1fr 220px;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .cover-logo {
+        background: #fff;
+        border: 2px solid var(--ink);
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .cover-logo img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(28px, 4vw, 44px);
+        line-height: 1.1;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: -1px;
+      }
+
+      h2 {
+        margin: 0 0 8px;
+        font-size: clamp(22px, 3vw, 30px);
+        line-height: 1.2;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      p.lead {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--muted);
+        max-width: 65ch;
+      }
+
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 16px;
+      }
+
+      .metric-box {
+        background: var(--ivory);
+        border: 2px solid var(--ink);
+        padding: 16px;
+      }
+
+      .metric-label {
+        display: block;
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      .metric-value {
+        display: block;
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--purple);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .creators-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+      }
+
+      .creator-card {
+        background: var(--ivory);
+        border: 2px solid var(--ink);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .creator-name {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--ink);
+        border-bottom: 1px solid var(--ink);
+        padding-bottom: 8px;
+      }
+
+      .creator-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .mini-stat {
+        border: 1px solid var(--border-grey);
+        background: var(--cream);
+        padding: 8px 10px;
+      }
+
+      .mini-stat span {
+        display: block;
+        font-family: "Spline Sans Mono", monospace;
+      }
+
+      .mini-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .mini-val {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 2px solid var(--ink);
+        background: var(--ivory);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      th, td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border-grey);
+        white-space: nowrap;
+      }
+
+      thead th {
+        background: var(--purple);
+        color: #fff;
+        font-family: "Spline Sans Mono", monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        border-bottom: 2px solid var(--ink);
+      }
+
+      tbody tr:nth-child(even) {
+        background: var(--cream);
+      }
+
+      .num {
+        text-align: right;
+        font-family: "Spline Sans Mono", monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: 13px;
+      }
+
+      .er {
+        color: var(--magenta);
+        font-weight: 700;
+      }
+
+      .eng {
+        color: var(--purple);
+        font-weight: 700;
+      }
+
+      .creator-link {
+        color: var(--purple);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .creator-link:hover {
+        color: var(--magenta);
+      }
+
+      @media (max-width: 700px) {
+        .cover-grid {
+          grid-template-columns: 1fr;
+        }
+        .slide {
+          padding: 20px;
+        }
+      }
+
+      @media print {
+        .topbar {
+          display: none;
+        }
+        .slide {
+          break-inside: avoid;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <span class="brand-kicker">02 · Wild Stone CODE · Quarterly JAS Campaign Report</span>
+        <div class="actions">
+          <a href="/" class="btn btn-secondary">Back to Portfolio</a>
+          <button type="button" onclick="window.print()" class="btn btn-primary">Print / Save PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="deck">
+      <!-- SLIDE 1: COVER -->
+      <section class="slide">
+        <div class="slide-header">
+          <span class="slide-tag">CODE JAS ALWAYS CAMPAIGN · 1 IG REEL + STORY REPOST</span>
+          <span class="slide-num">SLIDE 01 / 04</span>
+        </div>
+        <div class="cover-grid">
+          <div>
+            <h1>JAS: Quarterly Campaign - The Amplification Way</h1>
+            <p class="lead">
+              Micro and niche-specific creators-led approach for amplification of the brand and product USP among the daily active audience across Always-On, Regal &amp; Glory, and Rakhi initiatives.
+            </p>
+          </div>
+          <div class="cover-logo">
+            <img src="/assets/aistudio/code---_b3d96f26.jpeg" alt="Wild Stone CODE logo" />
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: OVERALL PERFORMANCE -->
+      <section class="slide">
+        <div class="slide-header">
+          <span class="slide-tag">INSTAGRAM CREATOR COLLABORATION ANALYSIS</span>
+          <span class="slide-num">SLIDE 02 / 04</span>
+        </div>
+        <h2>Overall Results</h2>
+        <div class="metrics-grid" style="margin-top: 16px;">
+          <div class="metric-box">
+            <span class="metric-label">Total Cost</span>
+            <span class="metric-value">₹1,328,500</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Plays / Views</span>
+            <span class="metric-value">3,953,499</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Reach</span>
+            <span class="metric-value">2,011,754</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Total Engagement</span>
+            <span class="metric-value" style="color: var(--magenta);">53,979</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Overall ER%</span>
+            <span class="metric-value" style="color: var(--magenta);">2.7%</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Overall CPV</span>
+            <span class="metric-value">₹0.3</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Likes</span>
+            <span class="metric-value">38,866</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Shares / Saves</span>
+            <span class="metric-value">11,512 / 1,554</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: COHORT BREAKDOWN -->
+      <section class="slide">
+        <div class="slide-header">
+          <span class="slide-tag">CAMPAIGN PILLARS BREAKDOWN</span>
+          <span class="slide-num">SLIDE 03 / 04</span>
+        </div>
+        <h2>Cohort Performance Analysis</h2>
+        <div class="creators-grid" style="margin-top: 16px;">
+          <article class="creator-card">
+            <div class="creator-name">
+              <a class="creator-link" href="https://www.instagram.com/reel/DdlGzHPxO64/?utm_source=ig_web_copy_link&amp;knvt=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer">Always On ↗</a>
+            </div>
+            <div class="creator-stats">
+              <div class="mini-stat"><span class="mini-label">Views</span><span class="mini-val">130,665</span></div>
+              <div class="mini-stat"><span class="mini-label">Reach</span><span class="mini-val">70,350</span></div>
+              <div class="mini-stat"><span class="mini-label">Likes</span><span class="mini-val">4,035</span></div>
+              <div class="mini-stat"><span class="mini-label">Shares</span><span class="mini-val">421</span></div>
+              <div class="mini-stat"><span class="mini-label">Saves</span><span class="mini-val">91</span></div>
+              <div class="mini-stat"><span class="mini-label">Comments</span><span class="mini-val">204</span></div>
+              <div class="mini-stat"><span class="mini-label">ER%</span><span class="mini-val" style="color: var(--magenta);">8.5%</span></div>
+              <div class="mini-stat"><span class="mini-label">CPV</span><span class="mini-val">₹5.1</span></div>
+            </div>
+          </article>
+
+          <article class="creator-card">
+            <div class="creator-name">
+              <a class="creator-link" href="https://www.instagram.com/reel/Dd01_2xumb8/?utm_source=ig_web_copy_link&amp;knvt=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer">Regal and Glory ↗</a>
+            </div>
+            <div class="creator-stats">
+              <div class="mini-stat"><span class="mini-label">Views</span><span class="mini-val">3,731,778</span></div>
+              <div class="mini-stat"><span class="mini-label">Reach</span><span class="mini-val">1,893,884</span></div>
+              <div class="mini-stat"><span class="mini-label">Likes</span><span class="mini-val">30,141</span></div>
+              <div class="mini-stat"><span class="mini-label">Shares</span><span class="mini-val">10,952</span></div>
+              <div class="mini-stat"><span class="mini-label">Saves</span><span class="mini-val">1,284</span></div>
+              <div class="mini-stat"><span class="mini-label">Comments</span><span class="mini-val">655</span></div>
+              <div class="mini-stat"><span class="mini-label">ER%</span><span class="mini-val" style="color: var(--magenta);">5%</span></div>
+              <div class="mini-stat"><span class="mini-label">CPV</span><span class="mini-val">₹0.2</span></div>
+            </div>
+          </article>
+
+          <article class="creator-card">
+            <div class="creator-name">
+              <a class="creator-link" href="https://www.instagram.com/reel/DcL85BCMDVp/?utm_source=ig_web_copy_link&amp;gwpx=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer">Rakhi Campaign ↗</a>
+            </div>
+            <div class="creator-stats">
+              <div class="mini-stat"><span class="mini-label">Views</span><span class="mini-val">91,056</span></div>
+              <div class="mini-stat"><span class="mini-label">Reach</span><span class="mini-val">47,520</span></div>
+              <div class="mini-stat"><span class="mini-label">Likes</span><span class="mini-val">4,690</span></div>
+              <div class="mini-stat"><span class="mini-label">Shares</span><span class="mini-val">139</span></div>
+              <div class="mini-stat"><span class="mini-label">Saves</span><span class="mini-val">179</span></div>
+              <div class="mini-stat"><span class="mini-label">Comments</span><span class="mini-val">146</span></div>
+              <div class="mini-stat"><span class="mini-label">ER%</span><span class="mini-val" style="color: var(--magenta);">7.5%</span></div>
+              <div class="mini-stat"><span class="mini-label">CPV</span><span class="mini-val">₹4.7</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: OVERALL SUMMARY TABLE -->
+      <section class="slide">
+        <div class="slide-header">
+          <span class="slide-tag">OVERALL SUMMARY</span>
+          <span class="slide-num">SLIDE 04 / 04</span>
+        </div>
+        <h2>Summary &amp; CPV Benchmarks</h2>
+        <div class="table-wrap" style="margin-top: 16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Campaign Cohort</th>
+                <th class="num">Views</th>
+                <th class="num">Reach</th>
+                <th class="num">Likes</th>
+                <th class="num">Comments</th>
+                <th class="num">Shares</th>
+                <th class="num">Repost</th>
+                <th class="num">Saves</th>
+                <th class="num">Engagement</th>
+                <th class="num">ER%</th>
+                <th class="num">CPV</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><a class="creator-link" href="https://www.instagram.com/reel/DdlGzHPxO64/?utm_source=ig_web_copy_link&amp;knvt=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer">Always On ↗</a></strong></td>
+                <td class="num">130,665</td>
+                <td class="num">70,350</td>
+                <td class="num">4,035</td>
+                <td class="num">204</td>
+                <td class="num">421</td>
+                <td class="num">38</td>
+                <td class="num">91</td>
+                <td class="num eng">4,789</td>
+                <td class="num er">8.5%</td>
+                <td class="num">₹5.1</td>
+              </tr>
+              <tr>
+                <td><strong><a class="creator-link" href="https://www.instagram.com/reel/Dd01_2xumb8/?utm_source=ig_web_copy_link&amp;knvt=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer">Regal and Glory ↗</a></strong></td>
+                <td class="num">3,731,778</td>
+                <td class="num">1,893,884</td>
+                <td class="num">30,141</td>
+                <td class="num">655</td>
+                <td class="num">10,952</td>
+                <td class="num">991</td>
+                <td class="num">1,284</td>
+                <td class="num eng">44,023</td>
+                <td class="num er">5%</td>
+                <td class="num">₹0.2</td>
+              </tr>
+              <tr>
+                <td><strong><a class="creator-link" href="https://www.instagram.com/reel/DcL85BCMDVp/?utm_source=ig_web_copy_link&amp;gwpx=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer">Rakhi Campaign ↗</a></strong></td>
+                <td class="num">91,056</td>
+                <td class="num">47,520</td>
+                <td class="num">4,690</td>
+                <td class="num">146</td>
+                <td class="num">139</td>
+                <td class="num">13</td>
+                <td class="num">179</td>
+                <td class="num eng">5,167</td>
+                <td class="num er">7.5%</td>
+                <td class="num">₹4.7</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top: 20px; padding: 16px; background: var(--ivory); border: 2px solid var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+          <div>
+            <div style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; text-transform: uppercase; color: var(--magenta); font-weight: 700;">Platform Performance Spreadsheet</div>
+            <div style="font-size: 14px; color: var(--muted); margin-top: 4px;">For a better understanding of the metrics across Instagram (37 creators), YouTube (15 creators), and consolidated ROI, view the performance spreadsheet.</div>
+          </div>
+          <a href="/reports/wild-stone-code-jas-sheet.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Performance Spreadsheet ↗</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
